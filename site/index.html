@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Dan Enginering</title>
+<meta name="claude:search" content="Corporate homepage concept for an engineering company called Dan Enginering. Opens with a 3D logo assembling from machined parts, then a scroll-driven 3D fan unit that turns from blueprint to metal and comes apart. Includes services, a 3D parts viewer, sample projects, a tolerance diagram and a three-step quote form. Navy, electric blue and silver, in dark and light themes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dan Enginering. Precision. Innovation. Excellence.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+// Play the opening once per session, and never for people who prefer less motion.
+{ const r = document.documentElement; let seen = false, t = null;
+  try { seen = sessionStorage.getItem('de-intro'); t = localStorage.getItem('de-theme'); } catch {}
+  if (t) r.dataset.theme = t;
+  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches) { r.classList.add('intro');
+    window.introFailsafe = setTimeout(() => r.classList.remove('intro'), 7000); } }
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#services">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mono" viewBox="0 0 92 100"><path fill="currentColor" d="M0 0H38V20H20V80H38V100H14L0 86ZM42 0A50 50 0 0 1 42 100V80A30 30 0 0 0 42 20Z"/><path fill="var(--pin)" d="M20 40H62V60H20Z"/></symbol></svg>
+
+<div class="opening" aria-hidden="true"><svg class="wait"><use href="#mono"/></svg><p class="reveal"><span>Dan Enginering</span></p></div>
+<button class="skipintro" id="skipintro">Skip intro</button>
+
+<header id="top">
+  <a class="logo" href="#top" aria-label="Dan Enginering, home"><svg><use href="#mono"/></svg><span>Dan Enginering</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#showroom">3D showroom</a><a href="#industries">Industries</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#insights">Insights</a>
+    <button id="theme" type="button">Light theme</button>
+    <a class="btn" href="#quote">Request a quote</a>
+  </nav>
+</header>
+
+<main>
+<section id="stage" aria-label="Introduction">
+  <div class="sticky"><div id="mountA" class="mount"><img src="unit.webp" alt="" class="poster"></div><div id="labels" aria-hidden="true"></div></div>
+  <div class="panels">
+    <div class="panel hero">
+      <div><h1>Engineering Tomorrow. Building Excellence Today.</h1>
+      <p>Design, fabrication and technical support, handled as one job from first sketch to final inspection.</p>
+      <p class="row"><a class="btn" href="#services">Explore our services</a><a class="btn line" href="#quote">Request a quote</a></p>
+      <div class="seg" role="group" aria-label="Model view"><button data-hero="metal" aria-pressed="true">Assembled</button><button data-hero="parts" aria-pressed="false">Exploded</button><button data-hero="draw" aria-pressed="false">Blueprint</button></div></div>
+    </div>
+    <div class="panel" id="about">
+      <div><h2>It has to work on paper first</h2>
+      <p>Dan Enginering is built on a simple habit: settle the hard questions in the drawing, where changing your mind is cheap. Loads, fits, access and assembly order are decided before anyone cuts metal.</p>
+      <p class="note">Sample introduction. The company's own history and team go here once supplied.</p></div>
+    </div>
+    <div class="panel low">
+      <div><h2>Then every part answers for itself</h2>
+      <p>Nine components, one axis. Each has a reason to be there, a surface it seats against and a way to be taken out again.</p>
+      <p><a href="#showroom">Inspect them in the showroom</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="head"><h2>Engineering capabilities</h2><p>Ten proposed service areas. Each can be switched on, edited or removed when the company confirms what it offers.</p></div>
+  <div class="caps"><div id="caplist"></div><div id="capshow" aria-live="polite"></div></div>
+</section>
+
+<section id="showroom" class="band deep">
+  <div class="head"><h2>Take it apart</h2><p>Drag to turn the unit, or focus it and use the arrow keys. Choose a component to see what it does. This is a demonstration model, not a company product.</p></div>
+  <div class="viewer">
+    <div id="mountB" class="mount" tabindex="0" role="application" aria-label="3D model viewer. Arrow keys rotate, plus and minus zoom."><img src="unit.webp" alt="Exploded axial fan unit" class="poster"></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Surface"><button data-mode="solid" aria-pressed="true">Solid</button><button data-mode="wire" aria-pressed="false">Wireframe</button></div>
+      <div class="seg" role="group" aria-label="Camera"><button data-cam="iso">Angled</button><button data-cam="side">Side</button><button data-cam="front">Front</button></div>
+      <div class="seg" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button><button data-reset>Reset</button></div>
+      <label class="slide">Explode <input id="explode" type="range" min="0" max="100" value="65"></label>
+    </div>
+    <aside><div id="partlist" role="group" aria-label="Components"></div><div id="partinfo" aria-live="polite"></div></aside>
+  </div>
+</section>
+
+<section id="industries" class="band">
+  <div class="head"><h2>Industries served</h2><p>Proposed sectors, and the problem that usually matters most in each.</p></div>
+  <dl id="indlist"></dl>
+</section>
+
+<section id="projects" class="band">
+  <div class="head"><h2>Featured projects</h2><p>Sample projects with rendered images, to show how real case studies will look.</p></div>
+  <div class="filters"><label>Search projects <input id="psearch" type="search" placeholder="Try “pump”"></label><label>Industry <select id="pind"></select></label></div>
+  <div id="plist"></div><p id="pnone" hidden>No projects match. Clear the search or choose all industries.</p>
+</section>
+
+<section id="process" class="band blue">
+  <div class="head"><h2>Our engineering process</h2><p>Six stages. Each one ends with something you can hold, check and approve.</p></div>
+  <ol id="steps"></ol>
+</section>
+
+<section id="quality" class="band">
+  <div class="split">
+    <div><h2>Quality you can measure</h2>
+      <p>A 25 mm shaft is never exactly 25 mm. The drawing says how far off it may be, and that decides whether it spins, locates or stays put for good.</p>
+      <div class="seg" role="group" aria-label="Type of fit" id="fitbtns"></div>
+      <p id="fittext" aria-live="polite"></p>
+      <p class="note">Limits from ISO 286 for a 25 mm diameter. 1 µm is a thousandth of a millimetre.</p></div>
+    <svg id="fit" viewBox="0 0 560 380" role="img" aria-label="Tolerance bands for hole and shaft"></svg>
+  </div>
+  <div class="three">
+    <div><h3>Safety</h3><p>Risk assessments and method statements are written for the actual job and site, and anyone can stop work.</p></div>
+    <div><h3>Traceability</h3><p>Materials, welds and measurements are recorded against part numbers, so a question in ten years has an answer.</p></div>
+    <div><h3>Accreditations</h3><p>Certificates will be listed here with their numbers and expiry dates once the company supplies them.</p></div>
+  </div>
+</section>
+
+<section id="why" class="band deep">
+  <div class="split top">
+    <div><h2>Why choose Dan Enginering</h2><ul class="big"><li>You speak to the engineer doing the work.</li><li>Prices show what is included and what is not.</li><li>Changes are costed before they are made.</li><li>You keep the drawings.</li></ul><p class="note">Proposed commitments, for the company to confirm.</p></div>
+    <div><h2>Sustainability and innovation</h2><p>The greenest part is often the one you did not need. Lighter structures, repairable assemblies and right-sized motors save material on day one and energy every day after.</p><p>New methods earn their place the same way: a trial, a measurement and a comparison with what they replace.</p></div>
+  </div>
+</section>
+
+<section id="insights" class="band">
+  <div class="head"><h2>Latest insights</h2><p>Sample article titles. None has been published yet.</p></div>
+  <div id="arts"></div>
+</section>
+
+<section id="quote" class="band quote">
+  <div class="split top">
+    <div><h2>Tell us what you need built, fixed or worked out</h2><p>Three short steps. A sketch on the back of an envelope is a perfectly good start.</p>
+      <dl class="contact"><dt>Phone</dt><dd>To be added</dd><dt>Email</dt><dd>To be added</dd><dt>Address</dt><dd>To be added</dd></dl></div>
+    <form id="form" novalidate>
+      <p id="stepname" tabindex="-1">Step 1 of 3: Your details</p><progress id="prog" max="3" value="1" aria-label="Form progress"></progress>
+      <fieldset data-step="1"><legend class="vh">Your details</legend>
+        <label>Name <input id="q-name" name="Name" autocomplete="name" required></label>
+        <label>Company (optional) <input id="q-company" name="Company" autocomplete="organization"></label>
+        <label>Email <input id="q-email" name="Email" type="email" autocomplete="email" required></label>
+        <label>Phone (optional) <input id="q-phone" name="Phone" type="tel" autocomplete="tel"></label></fieldset>
+      <fieldset data-step="2" hidden><legend class="vh">Your project</legend>
+        <label>Service <select id="q-service" name="Service" required></select></label>
+        <label class="wide">What do you need? <textarea id="q-desc" name="Description" rows="4" required minlength="20"></textarea></label>
+        <label>Estimated budget <select id="q-budget" name="Budget"><option>Not sure yet</option><option>Under £10,000</option><option>£10,000 to £50,000</option><option>£50,000 to £250,000</option><option>Over £250,000</option></select></label>
+        <label>Project location <input id="q-loc" name="Location"></label>
+        <label>Needed by <input id="q-date" name="Needed by" type="date"></label></fieldset>
+      <fieldset data-step="3" hidden><legend class="vh">Check your request</legend><dl id="summary" class="wide"></dl><p class="note wide">This concept does not send anything yet. The full build adds file uploads, a reference number and a confirmation email.</p></fieldset>
+      <p id="err" role="alert"></p>
+      <p class="row"><button type="button" class="btn line" id="back" hidden>Back</button><button class="btn" id="next">Continue</button></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <a class="logo" href="#top"><svg><use href="#mono"/></svg><span>Dan Enginering</span></a>
+  <p>Precision. Innovation. Excellence.</p>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#quality">Quality and safety</a><a href="#why">Sustainability</a><a href="#quote">Contact</a><button id="replay" type="button">Replay intro</button></nav>
+  <p class="note">Design concept. Services, sectors, projects and commitments are proposals, not claims about a trading company.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script type="module" src="page.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
