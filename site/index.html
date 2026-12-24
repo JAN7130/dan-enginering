@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Dan Enginering</title>
-<meta name="claude:search" content="Corporate homepage concept for an engineering company called Dan Enginering. Opens with a 3D logo assembling from machined parts, then a scroll-driven 3D fan unit that turns from blueprint to metal and comes apart. Includes services, a 3D parts viewer, sample projects, a tolerance diagram and a three-step quote form. Navy, electric blue and silver, in dark and light themes.">
+<meta name="claude:search" content="Corporate homepage concept for an engineering company called Dan Enginering. Opens with a 3D logo assembling from machined parts, then a scroll-driven 3D fan unit that turns from blueprint to metal and comes apart. Includes five core services with their own 3D pages, a project lifecycle chart, a 3D parts viewer, sample projects, a tolerance diagram and a three-step quote form. Navy, electric blue and silver, in dark and light themes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <meta name="description" content="Dan Enginering. Precision. Innovation. Excellence.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="services.css">
 <script>
 // Play the opening once per session, and never for people who prefer less motion.
 { const r = document.documentElement; let seen = false, t = null;
@@ -31,7 +32,7 @@
   <a class="logo" href="#top" aria-label="Dan Enginering, home"><svg><use href="#mono"/></svg><span>Dan Enginering</span></a>
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="#services">Services</a><a href="#showroom">3D showroom</a><a href="#industries">Industries</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#insights">Insights</a>
+    <div class="drop"><button id="svc" type="button" aria-expanded="false" aria-controls="svclist">Services</button><div id="svclist"><a href="planning.html">Planning</a><a href="site-investigation.html">Site Investigation</a><a href="project-engineering.html">Project Engineering</a><a href="quality-assurance.html">Quality Assurance Engineering</a><a href="project-planning.html">Project Planning</a></div></div><a href="#showroom">3D showroom</a><a href="#industries">Industries</a><a href="#projects">Projects</a><a href="#process">How we work</a><a href="#insights">Insights</a>
     <button id="theme" type="button">Light theme</button>
     <a class="btn" href="#quote">Request a quote</a>
   </nav>
@@ -43,13 +44,13 @@
   <div class="panels">
     <div class="panel hero">
       <div><h1>Engineering Tomorrow. Building Excellence Today.</h1>
-      <p>Design, fabrication and technical support, handled as one job from first sketch to final inspection.</p>
+      <p>Planning, site investigation, project engineering, quality assurance and project planning, working as one team across the whole project.</p>
       <p class="row"><a class="btn" href="#services">Explore our services</a><a class="btn line" href="#quote">Request a quote</a></p>
       <div class="seg" role="group" aria-label="Model view"><button data-hero="metal" aria-pressed="true">Assembled</button><button data-hero="parts" aria-pressed="false">Exploded</button><button data-hero="draw" aria-pressed="false">Blueprint</button></div></div>
     </div>
     <div class="panel" id="about">
       <div><h2>It has to work on paper first</h2>
-      <p>Dan Enginering is built on a simple habit: settle the hard questions in the drawing, where changing your mind is cheap. Loads, fits, access and assembly order are decided before anyone cuts metal.</p>
+      <p>Dan Enginering is built on a simple habit: settle the hard questions in the drawing, where changing your mind is cheap. Loads, fits, access and assembly order are decided before work starts on site.</p>
       <p class="note">Sample introduction. The company's own history and team go here once supplied.</p></div>
     </div>
     <div class="panel low">
@@ -61,8 +62,13 @@
 </section>
 
 <section id="services" class="band">
-  <div class="head"><h2>Engineering capabilities</h2><p>Ten proposed service areas. Each can be switched on, edited or removed when the company confirms what it offers.</p></div>
-  <div class="caps"><div id="caplist"></div><div id="capshow" aria-live="polite"></div></div>
+  <div class="head"><h2>Five core engineering services</h2><p>From the first feasibility question to the final inspection record. Open a service to explore it in 3D.</p></div>
+  <ul class="five" id="five"></ul>
+</section>
+
+<section id="process" class="band blue">
+  <div class="head"><h2>One project, five disciplines working together</h2><p>Each service hands its results to the next. Project Planning runs the whole way through and keeps them in step.</p></div>
+  <div class="life" id="life"></div>
 </section>
 
 <section id="showroom" class="band deep">
@@ -85,14 +91,9 @@
 </section>
 
 <section id="projects" class="band">
-  <div class="head"><h2>Featured projects</h2><p>Sample projects with rendered images, to show how real case studies will look.</p></div>
+  <div class="head"><h2>Featured projects</h2><p>Examples only. These are not completed Dan Enginering projects. They show how approved case studies will look.</p></div>
   <div class="filters"><label>Search projects <input id="psearch" type="search" placeholder="Try “pump”"></label><label>Industry <select id="pind"></select></label></div>
   <div id="plist"></div><p id="pnone" hidden>No projects match. Clear the search or choose all industries.</p>
-</section>
-
-<section id="process" class="band blue">
-  <div class="head"><h2>Our engineering process</h2><p>Six stages. Each one ends with something you can hold, check and approve.</p></div>
-  <ol id="steps"></ol>
 </section>
 
 <section id="quality" class="band">

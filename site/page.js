@@ -1,33 +1,20 @@
 // Page content and controls. Works without WebGL.
-import { services, industries, projects, process, insights, fits } from './content.js';
+import './common.js';
+import { industries, projects, insights, fits } from './content.js';
+import { services, stages } from './services.js';
 const $ = s => document.querySelector(s), root = document.documentElement;
 const press = (box, on) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === on));
 
-// Header and theme
-const menu = $('#menu'), nav = $('#nav');
-const setMenu = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
-menu.onclick = () => setMenu(!nav.classList.contains('open'));
-nav.addEventListener('click', e => e.target.closest('a') && setMenu(false));
-addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
-const onScroll = () => $('header').classList.toggle('on', scrollY > 30); addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const themeName = () => $('#theme').textContent = root.dataset.theme === 'light' ? 'Dark theme' : 'Light theme';
-$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('de-theme', root.dataset.theme); } catch {} };
-new MutationObserver(themeName).observe(root, { attributeFilter: ['data-theme'] }); themeName();
-
-// Capabilities
-$('#caplist').innerHTML = services.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('');
-const showCap = b => { const s = services[b.dataset.i]; press($('#caplist'), b); $('#capshow').innerHTML = `${s[3]}<h3>${s[0]}</h3><p>${s[1]}</p><p class="note"><b>Typical output:</b> ${s[2]}</p><p><a href="#quote" data-service="${s[0]}">Ask about this service</a></p>`; };
-$('#caplist').onclick = e => { const b = e.target.closest('button'); if (!b) return; showCap(b); if (innerWidth <= 820) $('#capshow').scrollIntoView({ block: 'center' }); };
-showCap($('#caplist button'));
-document.addEventListener('click', e => { const s = e.target.dataset?.service; if (s) $('#q-service').value = s; });
+// Core services and lifecycle
+$('#five').innerHTML = services.map(s => `<li><a href="${s.slug}.html" style="--g:${s.ground};--on:${s.ink}"><img src="${s.slug}.webp" alt="${s.alt}" width="1600" height="1000" loading="lazy"><div><h3>${s.name}</h3><p>${s.role}</p></div></a></li>`).join('');
+$('#life').innerHTML = `<div class="stages">${stages.map(x => `<span>${x}</span>`).join('')}</div>` + services.map(s => `<a href="${s.slug}.html"><span><b>${s.name}</b>${s.gives}.</span><i><u style="left:${s.span[0] * 20}%;width:${(s.span[1] - s.span[0]) * 20}%"></u></i></a>`).join('');
 
 $('#indlist').innerHTML = industries.map(i => `<div><dt>${i[0]}</dt><dd>${i[1]}</dd></div>`).join('');
-$('#steps').innerHTML = process.map(p => `<li><h3>${p[0]}</h3><span>${p[1]}</span><b>${p[2]}</b></li>`).join('');
 $('#arts').innerHTML = insights.map(a => `<article><h3>${a[0]}</h3><p>${a[1]}</p><span class="note">${a[2]}</span></article>`).join('');
 
 // Projects
 $('#pind').innerHTML = '<option value="">All industries</option>' + [...new Set(projects.map(p => p.industry))].map(i => `<option>${i}</option>`).join('');
-$('#plist').innerHTML = projects.map(p => `<article><img src="${p.img}" alt="${p.alt}" width="1600" height="1000" loading="lazy"><div><h3>${p.title}</h3><p>${p.text}</p><dl><dt>Problem</dt><dd>${p.problem}</dd><dt>Answer</dt><dd>${p.answer}</dd>${p.spec.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl><p class="note">Sample project, ${p.industry.toLowerCase()}</p></div></article>`).join('');
+$('#plist').innerHTML = projects.map(p => `<article><img src="${p.img}" alt="${p.alt}" width="1600" height="1000" loading="lazy"><div><h3>${p.title}</h3><p>${p.text}</p><dl><dt>Problem</dt><dd>${p.problem}</dd><dt>Answer</dt><dd>${p.answer}</dd>${p.spec.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl><p class="note">Example only, ${p.industry.toLowerCase()}</p></div></article>`).join('');
 const filter = () => { const q = $('#psearch').value.trim().toLowerCase(), i = $('#pind').value; let n = 0;
   [...$('#plist').children].forEach((el, k) => { const p = projects[k], ok = (!i || p.industry === i) && JSON.stringify([p.title, p.text, p.industry, p.problem, p.answer, p.spec]).toLowerCase().includes(q); el.hidden = !ok; el.style.display = ok ? '' : 'none'; n += ok; }); $('#pnone').hidden = n > 0; };
 $('#psearch').oninput = $('#pind').onchange = filter;
@@ -46,7 +33,7 @@ $('#fitbtns').onclick = e => e.target.dataset.k && showFit(e.target); showFit($(
 
 // Quote form
 const form = $('#form'), names = ['Your details', 'Your project', 'Check your request']; let step = 1;
-$('#q-service').innerHTML = '<option value="">Choose a service</option>' + services.map(s => `<option>${s[0]}</option>`).join('') + '<option>Something else</option>';
+$('#q-service').innerHTML = '<option value="">Choose a service</option>' + services.map(s => `<option>${s.name}</option>`).join('') + '<option>Something else</option>';
 const d = new Date(); $('#q-date').min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fields = [...form.querySelectorAll('input,select,textarea')];
 try { const s = JSON.parse(sessionStorage.getItem('de-quote') || '{}'); fields.forEach(f => { if (s[f.id]) f.value = s[f.id]; }); } catch {}
