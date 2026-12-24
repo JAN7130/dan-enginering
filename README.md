@@ -12,6 +12,8 @@ The site uses JavaScript modules, so open it through a local server, not by doub
 npx serve site
 ```
 
+After changing anything in `site/`, run `node tools/build.mjs`. It rebuilds the service pages and stamps the files with a new version so that returning visitors get the update.
+
 An internet connection is needed: Three.js, GSAP and the fonts load from public CDNs.
 
 ## What is where

@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="services.css">
+<link rel="stylesheet" href="styles.css?v=3ee6586f"><link rel="stylesheet" href="services.css?v=3ee6586f">
 <script>
 // Play the opening once per session, and never for people who prefer less motion.
 { const r = document.documentElement; let seen = false, t = null;
@@ -19,7 +19,7 @@
   if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches) { r.classList.add('intro');
     window.introFailsafe = setTimeout(() => r.classList.remove('intro'), 7000); } }
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","./building.js":"./building.js?v=3ee6586f","./common.js":"./common.js?v=3ee6586f","./content.js":"./content.js?v=3ee6586f","./monogram.js":"./monogram.js?v=3ee6586f","./page.js":"./page.js?v=3ee6586f","./scene.js":"./scene.js?v=3ee6586f","./service-scenes.js":"./service-scenes.js?v=3ee6586f","./service-view.js":"./service-view.js?v=3ee6586f","./services.js":"./services.js?v=3ee6586f","./studio.js":"./studio.js?v=3ee6586f"}}</script>
 </head>
 <body>
 <a class="skip" href="#services">Skip to content</a>
@@ -156,7 +156,7 @@
   <p class="note">Design concept. Services, sectors, projects and commitments are proposals, not claims about a trading company.</p>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script type="module" src="page.js"></script>
-<script type="module" src="scene.js"></script>
+<script type="module" src="page.js?v=3ee6586f"></script>
+<script type="module" src="scene.js?v=3ee6586f"></script>
 </body>
 </html>

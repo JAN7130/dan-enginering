@@ -1,14 +1,20 @@
-// Writes one landing page per service from site/services.js. Run: node tools/build.mjs
-import { writeFileSync, readFileSync } from 'node:fs';
+// Run after every change: node tools/build.mjs
+// 1. Stamps scripts and styles with a version, so returning visitors never get a mix of old and new files.
+// 2. Writes one landing page per service from site/services.js.
+import { writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { services, stages } from '../site/services.js';
-const site = new URL('../site/', import.meta.url), index = readFileSync(new URL('index.html', site), 'utf8');
+const site = new URL('../site/', import.meta.url), assets = readdirSync(site).filter(f => /\.(js|css)$/.test(f)).sort();
+const hash = createHash('sha256'); assets.forEach(f => hash.update(readFileSync(new URL(f, site)))); const v = hash.digest('hex').slice(0, 8);
+const stamp = h => h.replace(/(href|src)="([\w-]+\.(?:js|css))(?:\?v=\w+)?"/g, `$1="$2?v=${v}"`).replace(/<script type="importmap">(.*?)<\/script>/s, (_, j) => { const m = JSON.parse(j).imports; for (const k in m) if (k.startsWith('./')) delete m[k]; assets.filter(f => f.endsWith('.js')).forEach(f => m['./' + f] = `./${f}?v=${v}`); return `<script type="importmap">${JSON.stringify({ imports: m })}</script>`; });
+const index = stamp(readFileSync(new URL('index.html', site), 'utf8')); writeFileSync(new URL('index.html', site), index);
 const cut = (a, b) => { const i = index.indexOf(a); return index.slice(i, index.indexOf(b, i) + b.length); };
 const local = h => h.replace(/href="#(?!top|mono)/g, 'href="index.html#').replace(/href="#top"/g, 'href="index.html"');
 const symbol = cut('<svg width="0"', '</symbol></svg>'), header = local(cut('<header id="top">', '</header>')), footer = local(cut('<footer', '</footer>')).replace(/<button id="replay".*?<\/button>/, ''), map = cut('<script type="importmap">', '</script>');
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 services.forEach((s, i) => {
   const next = services[(i + 1) % services.length], dark = s.ink !== '#0A1220';
-  writeFileSync(new URL(`${s.slug}.html`, site), `<!DOCTYPE html>
+  writeFileSync(new URL(`${s.slug}.html`, site), stamp(`<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -47,5 +53,5 @@ ${footer}
 <script type="module" src="service-view.js"></script>
 </body>
 </html>
-`); });
-console.log('Built', services.length, 'service pages');
+`)); });
+console.log('Built', services.length, 'service pages, version', v);
