@@ -1,6 +1,6 @@
 // Page content and controls. Works without WebGL.
 import './common.js';
-import { industries, projects, insights, fits } from './content.js';
+import { industries, projects, insights, falls } from './content.js';
 import { services, stages } from './services.js';
 const $ = s => document.querySelector(s), root = document.documentElement;
 const press = (box, on) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === on));
@@ -13,23 +13,20 @@ $('#indlist').innerHTML = industries.map(i => `<div><dt>${i[0]}</dt><dd>${i[1]}<
 $('#arts').innerHTML = insights.map(a => `<article><h3>${a[0]}</h3><p>${a[1]}</p><span class="note">${a[2]}</span></article>`).join('');
 
 // Projects
-$('#pind').innerHTML = '<option value="">All industries</option>' + [...new Set(projects.map(p => p.industry))].map(i => `<option>${i}</option>`).join('');
+$('#pind').innerHTML = '<option value="">All project types</option>' + [...new Set(projects.map(p => p.industry))].map(i => `<option>${i}</option>`).join('');
 $('#plist').innerHTML = projects.map(p => `<article><img src="${p.img}" alt="${p.alt}" width="1600" height="1000" loading="lazy"><div><h3>${p.title}</h3><p>${p.text}</p><dl><dt>Problem</dt><dd>${p.problem}</dd><dt>Answer</dt><dd>${p.answer}</dd>${p.spec.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl><p class="note">Example only, ${p.industry.toLowerCase()}</p></div></article>`).join('');
 const filter = () => { const q = $('#psearch').value.trim().toLowerCase(), i = $('#pind').value; let n = 0;
   [...$('#plist').children].forEach((el, k) => { const p = projects[k], ok = (!i || p.industry === i) && JSON.stringify([p.title, p.text, p.industry, p.problem, p.answer, p.spec]).toLowerCase().includes(q); el.hidden = !ok; el.style.display = ok ? '' : 'none'; n += ok; }); $('#pnone').hidden = n > 0; };
 $('#psearch').oninput = $('#pind').onchange = filter;
 
-// Tolerance diagram: 1 unit of µm = 3.4 px
-const Y = u => 190 - u * 3.4, fitSvg = $('#fit');
-fitSvg.innerHTML = `<g stroke="var(--rule)">${[-20, 0, 20, 40].map(u => `<line x1="70" x2="540" y1="${Y(u)}" y2="${Y(u)}"/>`).join('')}</g><g fill="var(--soft)" text-anchor="end">${[-20, 20, 40].map(u => `<text x="60" y="${Y(u) + 5}">${u > 0 ? '+' : '−'}${Math.abs(u)}</text>`).join('')}<text x="60" y="${Y(0) + 5}">25 mm</text></g>
-<line x1="70" x2="540" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="2"/>
-<rect x="110" width="180" y="${Y(21)}" height="${21 * 3.4}" fill="var(--edge)"/><text x="200" y="${Y(10.5) + 5}" text-anchor="middle" fill="var(--bg)">Hole, 0 to +21</text>
-<rect id="sh" x="320" width="180" fill="#007BFF"/><text id="sht" x="410" text-anchor="middle" fill="#0A1220"></text>
-<text x="200" y="350" text-anchor="middle" fill="var(--soft)">Hole size allowed</text><text x="410" y="350" text-anchor="middle" fill="var(--soft)">Shaft size allowed</text><text x="540" y="24" text-anchor="end" fill="var(--soft)">Difference from 25 mm, in µm</text>`;
-$('#fitbtns').innerHTML = Object.entries(fits).map(([k, f]) => `<button data-k="${k}">${f.name}</button>`).join('');
-const sg = n => (n > 0 ? '+' : '−') + Math.abs(n);
-const showFit = b => { const f = fits[b.dataset.k], [lo, hi] = f.shaft, r = $('#sh'); press($('#fitbtns'), b); r.setAttribute('y', Y(hi)); r.setAttribute('height', (hi - lo) * 3.4); const t = $('#sht'); t.setAttribute('y', Y((lo + hi) / 2) + 5); t.textContent = `Shaft, ${sg(lo)} to ${sg(hi)}`; $('#fittext').textContent = `${f.code}. ${f.text}`; };
-$('#fitbtns').onclick = e => e.target.dataset.k && showFit(e.target); showFit($('#fitbtns button'));
+// Drain fall diagram. The slope is drawn eight times steeper than real so it can be seen.
+$('#fit').innerHTML = `<rect x="0" y="70" width="560" height="270" fill="#75614F"/><rect x="0" y="62" width="560" height="12" fill="#9B8A78"/><path d="M40 74H520V300H40Z" fill="var(--bg)"/>
+<line x1="70" x2="490" y1="130" y2="130" stroke="var(--ink)" stroke-dasharray="6 6"/><text x="70" y="118" fill="var(--ink)">Level line</text>
+<g id="pipe" style="transform-origin:70px 146px;transition:transform .6s cubic-bezier(.3,.8,.3,1)"><rect x="70" y="132" width="420" height="28" fill="#D5DBE2"/><rect x="70" y="146" width="420" height="10" fill="#0A78FF"/>${[150, 260, 370].map((x, i) => `<circle class="solid" cx="${x}" cy="150" r="6" fill="#75614F" style="animation-delay:${-i * 1.3}s"/>`).join('')}<path d="M210 128v36M350 128v36" stroke="#64748B" stroke-width="5"/></g>
+<line id="dl" x1="505" x2="505" y1="130" stroke="var(--link)" stroke-width="3"/><text id="dt" x="498" text-anchor="end" fill="var(--ink)" font-weight="600"></text><text x="280" y="368" text-anchor="middle" fill="var(--soft)">10 m of drain. Slope drawn 8 times steeper than real.</text>`;
+$('#fitbtns').innerHTML = Object.entries(falls).map(([k, f]) => `<button data-k="${k}">${f.name}</button>`).join('');
+const showFall = b => { const f = falls[b.dataset.k], drop = 420 / f.n * 8; press($('#fitbtns'), b); $('#pipe').style.transform = `rotate(${Math.atan(8 / f.n) * 180 / Math.PI}deg)`; $('#fit').classList.toggle('stuck', b.dataset.k === 'flat'); $('#dl').setAttribute('y2', 130 + drop); $('#dt').setAttribute('y', 130 + drop + 50); $('#dt').textContent = `Fall: ${10000 / f.n} mm`; $('#fittext').textContent = f.text; };
+$('#fitbtns').onclick = e => e.target.dataset.k && showFall(e.target); showFall($('#fitbtns [data-k=right]'));
 
 // Quote form
 const form = $('#form'), names = ['Your details', 'Your project', 'Check your request']; let step = 1;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dan Enginering</title>
-<meta name="claude:search" content="Corporate homepage concept for an engineering company called Dan Enginering. Opens with a 3D logo assembling from machined parts, then a scroll-driven 3D fan unit that turns from blueprint to metal and comes apart. Includes five core services with their own 3D pages, a project lifecycle chart, a 3D parts viewer, sample projects, a tolerance diagram and a three-step quote form. Navy, electric blue and silver, in dark and light themes.">
+<meta name="claude:search" content="Homepage concept for Dan Enginering, a construction and project management company. A 3D building site goes from blueprint to finished building as you scroll, with a crane, scaffolding, pipes and wiring. Visitors can run a 52-week build week by week, open five core services, view sample projects, test a drain slope and fill in a quote form. Navy and electric blue with site yellow and orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="Dan Enginering. Precision. Innovation. Excellence.">
@@ -32,7 +32,7 @@
   <a class="logo" href="#top" aria-label="Dan Enginering, home"><svg><use href="#mono"/></svg><span>Dan Enginering</span></a>
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <div class="drop"><button id="svc" type="button" aria-expanded="false" aria-controls="svclist">Services</button><div id="svclist"><a href="planning.html">Planning</a><a href="site-investigation.html">Site Investigation</a><a href="project-engineering.html">Project Engineering</a><a href="quality-assurance.html">Quality Assurance Engineering</a><a href="project-planning.html">Project Planning</a></div></div><a href="#showroom">3D showroom</a><a href="#industries">Industries</a><a href="#projects">Projects</a><a href="#process">How we work</a><a href="#insights">Insights</a>
+    <div class="drop"><button id="svc" type="button" aria-expanded="false" aria-controls="svclist">Services</button><div id="svclist"><a href="planning.html">Planning</a><a href="site-investigation.html">Site Investigation</a><a href="project-engineering.html">Project Engineering</a><a href="quality-assurance.html">Quality Assurance Engineering</a><a href="project-planning.html">Project Planning</a></div></div><a href="#showroom">Run a build</a><a href="#industries">Sectors</a><a href="#projects">Projects</a><a href="#process">How we work</a><a href="#insights">Insights</a>
     <button id="theme" type="button">Light theme</button>
     <a class="btn" href="#quote">Request a quote</a>
   </nav>
@@ -40,23 +40,23 @@
 
 <main>
 <section id="stage" aria-label="Introduction">
-  <div class="sticky"><div id="mountA" class="mount"><img src="unit.webp" alt="" class="poster"></div><div id="labels" aria-hidden="true"></div></div>
+  <div class="sticky"><div id="mountA" class="mount"><img src="site-still.webp" alt="" class="poster"></div><div id="labels" aria-hidden="true"></div></div>
   <div class="panels">
     <div class="panel hero">
       <div><h1>Engineering Tomorrow. Building Excellence Today.</h1>
-      <p>Planning, site investigation, project engineering, quality assurance and project planning, working as one team across the whole project.</p>
+      <p>We plan and manage building projects: the ground, the structure, the pipes, the wiring and the people, from first survey to handover.</p>
       <p class="row"><a class="btn" href="#services">Explore our services</a><a class="btn line" href="#quote">Request a quote</a></p>
-      <div class="seg" role="group" aria-label="Model view"><button data-hero="metal" aria-pressed="true">Assembled</button><button data-hero="parts" aria-pressed="false">Exploded</button><button data-hero="draw" aria-pressed="false">Blueprint</button></div></div>
+      <div class="seg" role="group" aria-label="Model view"><button data-hero="metal" aria-pressed="true">On site</button><button data-hero="parts" aria-pressed="false">Finished</button><button data-hero="draw" aria-pressed="false">Blueprint</button></div></div>
     </div>
     <div class="panel" id="about">
-      <div><h2>It has to work on paper first</h2>
-      <p>Dan Enginering is built on a simple habit: settle the hard questions in the drawing, where changing your mind is cheap. Loads, fits, access and assembly order are decided before work starts on site.</p>
+      <div><h2>Every building is built twice</h2>
+      <p>The first time is on paper, where a mistake costs a pencil line. Where the drain runs, who follows whom and when the crane is needed are all settled before anyone digs.</p>
       <p class="note">Sample introduction. The company's own history and team go here once supplied.</p></div>
     </div>
     <div class="panel low">
-      <div><h2>Then every part answers for itself</h2>
-      <p>Nine components, one axis. Each has a reason to be there, a surface it seats against and a way to be taken out again.</p>
-      <p><a href="#showroom">Inspect them in the showroom</a></p></div>
+      <div><h2>Then it goes up in the right order</h2>
+      <p>Drains before slabs. Frame before floors. Pipes and wires before walls. Keep scrolling to watch a 52-week job come out of the ground.</p>
+      <p><a href="#showroom">Run the build yourself</a></p></div>
     </div>
   </div>
 </section>
@@ -72,50 +72,50 @@
 </section>
 
 <section id="showroom" class="band deep">
-  <div class="head"><h2>Take it apart</h2><p>Drag to turn the unit, or focus it and use the arrow keys. Choose a component to see what it does. This is a demonstration model, not a company product.</p></div>
+  <div class="head"><h2>Run the job, week by week</h2><p>Press play or drag the week. Choose a stage to see the work and what the project manager checks. This is a sample building, not a completed project.</p></div>
   <div class="viewer">
-    <div id="mountB" class="mount" tabindex="0" role="application" aria-label="3D model viewer. Arrow keys rotate, plus and minus zoom."><img src="unit.webp" alt="Exploded axial fan unit" class="poster"></div>
+    <div id="mountB" class="mount" tabindex="0" role="application" aria-label="3D building site. Arrow keys rotate, plus and minus zoom."><img src="site-still.webp" alt="Building under construction with a tower crane, scaffolding and an open services trench" class="poster"></div>
     <div class="tools">
-      <div class="seg" role="group" aria-label="Surface"><button data-mode="solid" aria-pressed="true">Solid</button><button data-mode="wire" aria-pressed="false">Wireframe</button></div>
-      <div class="seg" role="group" aria-label="Camera"><button data-cam="iso">Angled</button><button data-cam="side">Side</button><button data-cam="front">Front</button></div>
+      <button class="btn" id="play" type="button">Play the build</button><label class="slide"><span id="week" class="wk">Week 33</span> <input id="explode" type="range" min="0" max="52" value="33" aria-label="Week"></label>
+      <div class="seg" role="group" aria-label="Show"><button data-layer="all" aria-pressed="true">Everything</button><button data-layer="frame" aria-pressed="false">Frame</button><button data-layer="pipes" aria-pressed="false">Pipes</button><button data-layer="wires" aria-pressed="false">Wires</button></div>
+      <div class="seg" role="group" aria-label="Camera"><button data-cam="iso">Angled</button><button data-cam="front">Front</button><button data-cam="above">Above</button><button data-cam="trench">Trench</button></div>
       <div class="seg" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button><button data-reset>Reset</button></div>
-      <label class="slide">Explode <input id="explode" type="range" min="0" max="100" value="65"></label>
     </div>
-    <aside><div id="partlist" role="group" aria-label="Components"></div><div id="partinfo" aria-live="polite"></div></aside>
+    <aside><div id="partlist" role="group" aria-label="Stages"></div><div id="partinfo" aria-live="polite"></div></aside>
   </div>
 </section>
 
 <section id="industries" class="band">
-  <div class="head"><h2>Industries served</h2><p>Proposed sectors, and the problem that usually matters most in each.</p></div>
+  <div class="head"><h2>What we manage</h2><p>Proposed types of project, and what usually makes each one hard.</p></div>
   <dl id="indlist"></dl>
 </section>
 
 <section id="projects" class="band">
   <div class="head"><h2>Featured projects</h2><p>Examples only. These are not completed Dan Enginering projects. They show how approved case studies will look.</p></div>
-  <div class="filters"><label>Search projects <input id="psearch" type="search" placeholder="Try “pump”"></label><label>Industry <select id="pind"></select></label></div>
+  <div class="filters"><label>Search projects <input id="psearch" type="search" placeholder="Try “trench”"></label><label>Type of project <select id="pind"></select></label></div>
   <div id="plist"></div><p id="pnone" hidden>No projects match. Clear the search or choose all industries.</p>
 </section>
 
 <section id="quality" class="band">
   <div class="split">
-    <div><h2>Quality you can measure</h2>
-      <p>A 25 mm shaft is never exactly 25 mm. The drawing says how far off it may be, and that decides whether it spins, locates or stays put for good.</p>
-      <div class="seg" role="group" aria-label="Type of fit" id="fitbtns"></div>
+    <div><h2>A drain has to fall</h2>
+      <p>Once a trench is filled, nobody can see the mistake in it. So the slope of every pipe is checked while it is still open. Choose a gradient to see why.</p>
+      <div class="seg" role="group" aria-label="Drain gradient" id="fitbtns"></div>
       <p id="fittext" aria-live="polite"></p>
-      <p class="note">Limits from ISO 286 for a 25 mm diameter. 1 µm is a thousandth of a millimetre.</p></div>
-    <svg id="fit" viewBox="0 0 560 380" role="img" aria-label="Tolerance bands for hole and shaft"></svg>
+      <p class="note">Recommended minimums from Approved Document H, Table 6 (England). The designer sets the gradient for each job.</p></div>
+    <svg id="fit" viewBox="0 0 560 380" role="img" aria-label="Section through a trench showing the slope of a drain"></svg>
   </div>
   <div class="three">
     <div><h3>Safety</h3><p>Risk assessments and method statements are written for the actual job and site, and anyone can stop work.</p></div>
-    <div><h3>Traceability</h3><p>Materials, welds and measurements are recorded against part numbers, so a question in ten years has an answer.</p></div>
+    <div><h3>Traceability</h3><p>Tests, inspections and photographs are filed by floor and room, so what is behind a wall can still be found in ten years.</p></div>
     <div><h3>Accreditations</h3><p>Certificates will be listed here with their numbers and expiry dates once the company supplies them.</p></div>
   </div>
 </section>
 
 <section id="why" class="band deep">
   <div class="split top">
-    <div><h2>Why choose Dan Enginering</h2><ul class="big"><li>You speak to the engineer doing the work.</li><li>Prices show what is included and what is not.</li><li>Changes are costed before they are made.</li><li>You keep the drawings.</li></ul><p class="note">Proposed commitments, for the company to confirm.</p></div>
-    <div><h2>Sustainability and innovation</h2><p>The greenest part is often the one you did not need. Lighter structures, repairable assemblies and right-sized motors save material on day one and energy every day after.</p><p>New methods earn their place the same way: a trial, a measurement and a comparison with what they replace.</p></div>
+    <div><h2>Why choose Dan Enginering</h2><ul class="big"><li>One project manager, from first visit to handover.</li><li>Prices show what is included and what is not.</li><li>Changes are costed before they are made.</li><li>You see the programme every week, good news or bad.</li></ul><p class="note">Proposed commitments, for the company to confirm.</p></div>
+    <div><h2>Sustainability and innovation</h2><p>Waste on site is mostly a planning problem. Order the right amount, deliver it when it is needed and cut it once, and fewer skips leave the gate.</p><p>New methods earn their place the same way: a trial, a measurement and a comparison with what they replace.</p></div>
   </div>
 </section>
 
@@ -126,7 +126,7 @@
 
 <section id="quote" class="band quote">
   <div class="split top">
-    <div><h2>Tell us what you need built, fixed or worked out</h2><p>Three short steps. A sketch on the back of an envelope is a perfectly good start.</p>
+    <div><h2>Tell us what you need built</h2><p>Three short steps. A sketch on the back of an envelope is a perfectly good start.</p>
       <dl class="contact"><dt>Phone</dt><dd>To be added</dd><dt>Email</dt><dd>To be added</dd><dt>Address</dt><dd>To be added</dd></dl></div>
     <form id="form" novalidate>
       <p id="stepname" tabindex="-1">Step 1 of 3: Your details</p><progress id="prog" max="3" value="1" aria-label="Form progress"></progress>

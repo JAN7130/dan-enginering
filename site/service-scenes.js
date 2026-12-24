@@ -90,27 +90,23 @@ function engineering({ scene, M, ui }) {
   } };
 }
 
-/* Quality assurance: a probe checks hole positions against a limit */
+/* Quality assurance: a survey instrument checks column positions against a limit */
 function quality({ scene, M, ui }) {
-  for (const m of Object.values(M)) m.clippingPlanes = null;
-  const plate = M.steel.clone(); plate.metalness = .55; plate.color.set(0xb4c0cd); const frame = M.dark.clone(); frame.metalness = .45; frame.color.set(0x5c6c80); const beam = plate.clone(); beam.color.set(0x8b9bad);
-  const s = new THREE.Shape().absarc(0, 0, 2.5, 0, Math.PI * 2); const pos = Array.from({ length: 8 }, (_, i) => { const a = i / 8 * 6.2832 + .3927; return [1.85 * Math.cos(a), 1.85 * Math.sin(a)]; });
-  pos.forEach(([x, y]) => s.holes.push(new THREE.Path().absarc(x, y, .27, 0, Math.PI * 2, true))); s.holes.push(new THREE.Path().absarc(0, 0, .8, 0, Math.PI * 2, true));
-  const g = new THREE.ExtrudeGeometry(s, { depth: .36, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2, curveSegments: 72 }).rotateX(-Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * .2, uv.getY(i) * .3);
-  scene.add(mesh(g, plate), mesh(revolve([[.8, .3], [1.25, .3], [1.18, .5], [1.12, .95], [1.08, 1], [.84, 1], [.8, .96]]), M.steel));
-  const table = mesh(new THREE.BoxGeometry(9, .5, 7), new THREE.MeshPhysicalMaterial({ color: 0x18222f, roughness: .32, metalness: .2 }), 0, -.3, 0); scene.add(table);
-  const pcd = []; for (let i = 0; i < 96; i += 2) { const a = i / 96 * 6.2832, b = (i + 1.3) / 96 * 6.2832; pcd.push(1.85 * Math.cos(a), .41, 1.85 * Math.sin(a), 1.85 * Math.cos(b), .41, 1.85 * Math.sin(b)); } scene.add(lines(pcd, 0x3a9bff));
-  const bridge = new THREE.Group(); for (const x of [-4, 4]) bridge.add(mesh(new THREE.BoxGeometry(.45, 4.1, .7), frame, x, 2, 0)); bridge.add(mesh(new THREE.BoxGeometry(8.6, .6, .6), beam, 0, 4.1, 0)); scene.add(bridge);
-  const ram = new THREE.Group(); ram.add(mesh(new THREE.BoxGeometry(.75, .95, .95), frame, 0, 4.1, .05)); const quill = new THREE.Group(); quill.add(mesh(new THREE.BoxGeometry(.34, 3, .34), beam, 0, 2.6, 0), mesh(new THREE.CylinderGeometry(.13, .08, .35, 24), frame, 0, .95, 0), mesh(new THREE.CylinderGeometry(.022, .022, .75, 12), M.polished, 0, .45, 0), mesh(new THREE.SphereGeometry(.085, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0x0a84ff, emissive: 0x0050c0, roughness: .15 }), 0, .07, 0)); ram.add(quill); bridge.add(ram);
-  const limit = .2, good = [.04, .07, .03, .11, .06, .09, .05, .08], bad = [.04, .07, .03, .11, .06, .31, .05, .08]; let set = good, start = null, forced = false;
-  const marks = pos.map(([x, z], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(.36, .028, 12, 48).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x3a9bff })); m.position.set(x, .42, z); m.visible = false; scene.add(m); m.userData.l = ui.label('', () => V(x, .5, z)); return m; });
-  let done = -1; const say = () => { const f = set.findIndex(v => v > limit), n = done + 1; ui.out(n < 8 ? `Measuring hole ${Math.min(8, n + 1)} of 8. Limit ${limit.toFixed(2)} mm. Sample data.` : f < 0 ? `All eight holes are within ${limit.toFixed(2)} mm of true position. Accept.` : `Hole ${f + 1} is ${set[f].toFixed(2)} mm out, over the ${limit.toFixed(2)} mm limit. Hold the part and raise a non-conformance report.`); };
+  const conc = new THREE.MeshStandardMaterial({ color: 0xaeb8c3, roughness: .9 }), pour = new THREE.MeshStandardMaterial({ color: 0xc9d1d9, roughness: .85 }), bar = new THREE.MeshStandardMaterial({ color: 0x8a5a3c, roughness: .8, metalness: .3 }), yellow = new THREE.MeshStandardMaterial({ color: 0xffc21a, roughness: .45 }), dark = new THREE.MeshStandardMaterial({ color: 0x4a596d, roughness: .5, metalness: .4 });
+  scene.add(mesh(new THREE.BoxGeometry(10.4, .4, 6.6), conc, 0, -.2, 0)); const L = []; for (const x of [-4, -1.35, 1.35, 4]) L.push(x, .01, -3.2, x, .01, 3.2); for (const z of [-2.2, 2.2]) L.push(-5.1, .01, z, 5.1, .01, z); scene.add(lines(L, 0x0062cc));
+  const pos = [[-4, 2.2], [-4, -2.2], [-1.35, -2.2], [1.35, -2.2], [4, -2.2], [4, 2.2], [1.35, 2.2], [-1.35, 2.2]], hs = 1.9;
+  pos.forEach(([x, z]) => { scene.add(mesh(new THREE.BoxGeometry(.62, hs, .62), pour, x, hs / 2, z)); for (const a of [-.2, .2]) for (const b of [-.2, .2]) scene.add(mesh(new THREE.CylinderGeometry(.035, .035, .8, 8), bar, x + a, hs + .4, z + b)); for (const y of [.25, .55]) { const t = mesh(new THREE.TorusGeometry(.27, .018, 6, 4), bar, x, hs + y, z); t.rotation.set(Math.PI / 2, 0, Math.PI / 4); scene.add(t); } });
+  const tri = new THREE.Group(); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5, A = V(.62 * Math.cos(a), 0, .62 * Math.sin(a)), B = V(.08 * Math.cos(a), 1.35, .08 * Math.sin(a)), o = mesh(new THREE.CylinderGeometry(.035, .045, A.distanceTo(B), 10), yellow); o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), B.sub(A).normalize()); tri.add(o); } tri.add(mesh(new THREE.CylinderGeometry(.16, .16, .08, 24), dark, 0, 1.38, 0)); scene.add(tri);
+  const head = new THREE.Group(); head.position.y = 1.6; head.add(mesh(new THREE.BoxGeometry(.3, .36, .1), yellow, 0, 0, .15), mesh(new THREE.BoxGeometry(.3, .36, .1), yellow, 0, 0, -.15), mesh(new THREE.CylinderGeometry(.09, .09, .42, 20).rotateZ(Math.PI / 2), dark)); scene.add(head);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1, 8).rotateZ(Math.PI / 2).translate(.5, 0, 0), new THREE.MeshBasicMaterial({ color: 0x3a9bff })); beam.position.y = 1.6; scene.add(beam);
+  const limit = 10, good = [3, 5, 2, 6, 4, 7, 3, 5], bad = [3, 5, 2, 18, 4, 7, 3, 5]; let set = good, start = null, done = -1, ang = 0;
+  const marks = pos.map(([x, z]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.68, .09, .68), new THREE.MeshBasicMaterial({ color: 0x3a9bff })); m.position.set(x, 1.6, z); m.visible = false; scene.add(m); m.userData.l = ui.label('', () => V(x, 2.95, z)); return m; });
+  const say = () => { const f = set.findIndex(v => v > limit), n = done + 1; ui.out(n < 8 ? `Checking column ${n + 1} of 8. Sample limit ${limit} mm.` : f < 0 ? `All eight columns are within ${limit} mm of the drawing. Carry on to the next floor.` : `Column ${f + 1} is ${set[f]} mm out, over the ${limit} mm limit. Stop work above it and raise a non-conformance report.`); };
   const reset = () => { start = null; done = -1; marks.forEach(m => { m.visible = false; m.userData.l.textContent = ''; }); say(); };
-  ui.seg('Sample part', [['good', 'Good part'], ['bad', 'Part with a fault']], v => { set = v === 'good' ? good : bad; reset(); }); ui.button('Measure again', reset); say();
-  return { cam: { yaw: .5, pitch: .55, dist: 16.5, y: 1.25 }, update(dt, t, k, still) {
-    if (start === null) start = t; const e = still ? 99 : (t - start) / 1.15, i = Math.min(7, Math.floor(e)), u = e >= 8 ? 1 : e - i, a = i ? pos[i - 1] : [0, 2.6], b = pos[i], q = ease(clamp(u / .55));
-    let x = a[0] + (b[0] - a[0]) * q, z = a[1] + (b[1] - a[1]) * q, y = e >= 8 ? .75 : 1.15 - .98 * Math.sin(clamp((u - .5) / .45) * Math.PI); bridge.position.z = z; ram.position.x = x; quill.position.y = y - .05;
-    const n = e >= 8 ? 7 : u > .75 ? i : i - 1; while (done < n) { done++; const m = marks[done], v = set[done], ok = v <= limit; m.visible = true; m.material.color.set(ok ? 0x3a9bff : 0xff7a6b); m.userData.l.textContent = ok ? v.toFixed(2) : `${v.toFixed(2)} fail`; m.userData.l.classList.toggle('fail', !ok); say(); }
+  ui.seg('Sample survey', [['good', 'All in place'], ['bad', 'One out of place']], v => { set = v === 'good' ? good : bad; reset(); }); ui.button('Check again', reset); say();
+  return { cam: { yaw: .42, pitch: .46, dist: 17.5, y: .9 }, update(dt, t, k, still) {
+    if (start === null) start = t; const e = still ? 99 : (t - start) / 1.1, i = Math.min(7, Math.floor(e)), u = e >= 8 ? 1 : e - i, a = p => Math.atan2(-p[1], p[0]); let d = a(pos[i]) - ang; d = Math.atan2(Math.sin(d), Math.cos(d)); ang += d * (still ? 1 : Math.min(1, k * 2.2)); head.rotation.y = beam.rotation.y = ang; beam.visible = u > .45 && e < 8 || still; beam.scale.x = Math.hypot(...pos[i]) - .4;
+    const n = e >= 8 ? 7 : u > .7 ? i : i - 1; while (done < n) { done++; const m = marks[done], v = set[done], ok = v <= limit; m.visible = true; m.material.color.set(ok ? 0x3a9bff : 0xff7a6b); m.userData.l.textContent = ok ? `${v} mm` : `${v} mm out`; m.userData.l.classList.toggle('fail', !ok); say(); }
   } };
 }
 
